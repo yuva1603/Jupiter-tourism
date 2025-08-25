@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jovian Horizons - Experience Jupiter Civilization</title>
+    <style>
+        :root {
+            --jovian-orange: #ff7700;
+            --jovian-red: #cc5500;
+            --jovian-dark: #220066;
+            --jovian-deep: #0a0420;
+            --jovian-light: #4d4db8;
+            --jovian-glow: #ffaa44;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(var(--jovian-deep), var(--jovian-dark));
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: rgba(10, 4, 32, 0.8);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid var(--jovian-light);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--jovian-glow);
+            text-shadow: 0 0 10px rgba(255, 170, 68, 0.5);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--jovian-glow);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 100"><rect width="100%" height="100%" fill="%230a0420"/><circle cx="50" cy="50" r="40" fill="%23ff7700" opacity="0.2"/><circle cx="30" cy="30" r="5" fill="%23ffaa44" opacity="0.5"/><circle cx="70" cy="60" r="7" fill="%234d4db8" opacity="0.5"/></svg>') no-repeat center center/cover;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, transparent 10%, var(--jovian-deep) 90%);
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            z-index: 1;
+            padding: 20px;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--jovian-glow);
+            text-shadow: 0 0 15px rgba(255, 170, 68, 0.7);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--jovian-orange);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            border-color: var(--jovian-orange);
+            box-shadow: 0 0 15px var(--jovian-orange);
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--jovian-glow);
+            font-size: 2.5rem;
+        }
+        
+        /* Life on Jupiter */
+        .life-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .life-card {
+            background: rgba(77, 77, 184, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            transition: transform 0.3s;
+            border: 1px solid var(--jovian-light);
+        }
+        
+        .life-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(255, 170, 68, 0.2);
+        }
+        
+        .life-card h3 {
+            color: var(--jovian-glow);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        /* Jobs Section */
+        .jobs-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .job-card {
+            background: rgba(255, 119, 0, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid var(--jovian-orange);
+        }
+        
+        .job-card h3 {
+            color: var(--jovian-glow);
+            margin-bottom: 15px;
+        }
+        
+        /* Real Estate */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .property-card {
+            background: rgba(204, 85, 0, 0.1);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--jovian-red);
+        }
+        
+        .property-img {
+            height: 200px;
+            background: linear-gradient(45deg, var(--jovian-light), var(--jovian-orange));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .property-content {
+            padding: 20px;
+        }
+        
+        .property-content h3 {
+            color: var(--jovian-glow);
+            margin-bottom: 10px;
+        }
+        
+        .price {
+            font-size: 1.2rem;
+            color: var(--jovian-glow);
+            margin: 10px 0;
+        }
+        
+        /* Asteroid Exploration */
+        .asteroid-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .tab-btn {
+            padding: 10px 20px;
+            background: transparent;
+            color: #fff;
+            border: 1px solid var(--jovian-light);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .tab-btn:first-child {
+            border-radius: 5px 0 0 5px;
+        }
+        
+        .tab-btn:last-child {
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .tab-btn.active {
+            background: var(--jovian-orange);
+            border-color: var(--jovian-orange);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .asteroid-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .asteroid-card {
+            background: rgba(77, 77, 184, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid var(--jovian-light);
+        }
+        
+        .asteroid-card h3 {
+            color: var(--jovian-glow);
+            margin-bottom: 15px;
+        }
+        
+        .rate {
+            font-size: 1.2rem;
+            color: var(--jovian-glow);
+            margin: 10px 0;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--jovian-deep);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--jovian-light);
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 300px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-section h3 {
+            color: var(--jovian-glow);
+            margin-bottom: 15px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Jovian Horizons</div>
+                <ul class="nav-links">
+                    <li><a href="#life">Life on Jupiter</a></li>
+                    <li><a href="#jobs">Professional</a></li>
+                    <li><a href="#real-estate">Real Estate</a></li>
+                    <li><a href="#asteroids">Asteroid Tours</a></li>
+                    <li><a href="#booking">Book Now</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Experience Jupiter Civilization</h1>
+            <p>Discover life in the clouds of the solar system's largest planet</p>
+            <a href="#booking" class="btn">Begin Your Journey</a>
+        </div>
+    </section>
+
+    <!-- Life on Jupiter Section -->
+    <section id="life">
+        <div class="container">
+            <h2 class="section-title">Life on Jupiter</h2>
+            <div class="life-grid">
+                <div class="life-card">
+                    <h3>Floating Cities</h3>
+                    <p>Our habitats float gracefully in Jupiter's upper atmosphere, offering breathtaking views of the gas giant's swirling storms and cloud formations.</p>
+                </div>
+                <div class="life-card">
+                    <h3>Daily Life</h3>
+                    <p>Experience the unique culture of Jupiter's cloud cities, where every day brings new wonders and challenges of living in a floating civilization.</p>
+                </div>
+                <div class="life-card">
+                    <h3>Jovian Cuisine</h3>
+                    <p>Sample food synthesized from atmospheric elements and hydroponic gardens - a culinary experience unlike any other in the solar system.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Opportunities -->
+    <section id="jobs">
+        <div class="container">
+            <h2 class="section-title">Professional Opportunities</h2>
+            <div class="jobs-container">
+                <div class="job-card">
+                    <h3>Atmospheric Technician</h3>
+                    <p>Maintain the systems that keep our floating cities aloft and habitable. Critical role with excellent compensation.</p>
+                </div>
+                <div class="job-card">
+                    <h3>Helium-3 Harvesting</h3>
+                    <p>Work in the high-reward field of harvesting Jupiter's abundant Helium-3 resources for fusion energy.</p>
+                </div>
+                <div class="job-card">
+                    <h3>Tourism & Hospitality</h3>
+                    <p>Join the growing sector dedicated to showing visitors the wonders of Jovian civilization.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Real Estate -->
+    <section id="real-estate">
+        <div class="container">
+            <h2 class="section-title">Jovian Real Estate</h2>
+            <div class="property-grid">
+                <div class="property-card">
+                    <div class="property-img">Cloud Top Residence</div>
+                    <div class="property-content">
+                        <h3>Stratosphere Heights</h3>
+                        <p>Luxury apartments with panoramic views of Jupiter's cloud tops. Highest altitude residential area.</p>
+                        <p class="price">From 4.2M MCr</p>
+                    </div>
+                </div>
+                <div class="property-card">
+                    <div class="property-img">Mid-Atmosphere Living</div>
+                    <div class="property-content">
+                        <h3>The Core Habitats</h3>
+                        <p>Located in the stable mid-atmosphere, these homes offer easy access to all city amenities.</p>
+                        <p class="price">From 3.5M MCr</p>
+                    </div>
+                </div>
+                <div class="property-card">
+                    <div class="property-img">Deep Atmosphere Dome</div>
+                    <div class="property-content">
+                        <h3>Miner's Perch</h3>
+                        <p>For the adventurous, these reinforced domes offer direct views into Jupiter's depths. High-pressure living experience.</p>
+                        <p class="price">From 8.0M MCr</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Asteroid Exploration -->
+    <section id="asteroids">
+        <div class="container">
+            <h2 class="section-title">Asteroid Exploration Tours</h2>
+            
+            <div class="asteroid-tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'trojan')">Trojan Asteroids</button>
+                <button class="tab-btn" onclick="openTab(event, 'greek')">Greek Asteroids</button>
+                <button class="tab-btn" onclick="openTab(event, 'hilda')">Hilda Group</button>
+            </div>
+            
+            <div id="trojan" class="tab-content active">
+                <div class="asteroid-grid">
+                    <div class="asteroid-card">
+                        <h3>Hektor Expedition</h3>
+                        <p>Explore the largest Trojan asteroid with its mysterious red surface compounds and vast icy plains.</p>
+                        <p class="rate">₆₀,000 MCr</p>
+                    </div>
+                    <div class="asteroid-card">
+                        <h3>Agamemnon's Caves</h3>
+                        <p>Navigate the spectacular ice caverns believed to hold pristine organic material billions of years old.</p>
+                        <p class="rate">₄₅,000 MCr</p>
+                    </div>
+                    <div class="asteroid-card">
+                        <h3>Patroclus & Menoetius</h3>
+                        <p>Visit this unique binary pair of asteroids, a rare celestial dance at Jupiter's L5 point.</p>
+                        <p class="rate">₅₅,000 MCr</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="greek" class="tab-content">
+                <div class="asteroid-grid">
+                    <div class="asteroid-card">
+                        <h3>Achilles Research Outpost</h3>
+                        <p>Tour the solar system's premier observatory, perfectly positioned for deep-space study.</p>
+                        <p class="rate">₃₈,000 MCr</p>
+                    </div>
+                    <div class="asteroid-card">
+                        <h3>Nestor's Crater</h3>
+                        <p>Land inside one of the largest craters in the asteroid belt and set up a surface camp.</p>
+                        <p class="rate">₄₂,000 MCr</p>
+                    </div>
+                    <div class="asteroid-card">
+                        <h3>Odysseus Fly-by</h3>
+                        <p>A high-speed tour around the irregular shape of Odysseus, providing stunning photo opportunities.</p>
+                        <p class="rate">₃₅,000 MCr</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="hilda" class="tab-content">
+                <div class="asteroid-grid">
+                    <div class="asteroid-card">
+                        <h3>Hilda Group Safari</h3>
+                        <p>Explore the triangular orbital resonance of the Hilda asteroids, a unique dynamic system.</p>
+                        <p class="rate">₅₀,000 MCr</p>
+                    </div>
+                    <div class="asteroid-card">
+                        <h3>153 Hilda Prime</h3>
+                        <p>Visit the namesake of the group, a large carbonaceous asteroid with fascinating geology.</p>
+                        <p class="rate">₄₀,000 MCr</p>
+                    </div>
+                    <div class="asteroid-card">
+                        <h3>Trojan-Hilda Connection Tour</h3>
+                        <p>A comprehensive tour exploring the relationship between Jupiter's Trojans and Hilda groups.</p>
+                        <p class="rate">₇₅,000 MCr</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking">
+        <div class="container">
+            <h2 class="section-title">Begin Your Jovian Adventure</h2>
+            <div style="background: rgba(255, 170, 68, 0.1); padding: 30px; border-radius: 15px; border: 1px solid var(--jovian-glow);">
+                <h3 style="text-align: center; margin-bottom: 20px; color: var(--jovian-glow);">Travel Preparation</h3>
+                <p>Before your journey to Jupiter, please note:</p>
+                <ul style="margin: 20px 0; padding-left: 20px;">
+                    <li>Medical clearance and full physical is mandatory</li>
+                    <li>3-day Jovian Survival Primer course required</li>
+                    <li>Travel windows occur every 13 months - plan ahead</li>
+                    <li>Pack multipurpose clothing and entertainment data chips</li>
+                </ul>
+                <p style="text-align: center; margin-top: 20px;">
+                    <a href="themepark.html" class="btn">Book Your Journey Now</a>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Jovian Horizons</h3>
+                <p>Your gateway to the Jupiter system experience</p>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p>Email: info@jovianhorizons.com</p>
+                <p>Orbital Comms: Channel 7.62, Jupiter Network</p>
+            </div>
+            <div class="footer-section">
+                <h3>Legal</h3>
+                <p>© 2150 Jovian Horizons</p>
+                <p>A subsidiary of Jovian Collective Technocracy</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Tab functionality for asteroid sections
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+            
+            // Hide all tab content
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+            
+            // Remove active class from all buttons
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+            
+            // Show the specific tab content and add active class to the button
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
